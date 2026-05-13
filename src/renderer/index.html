@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Cashi Desktop Scraper</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; padding: 16px; background:#f5f7fa; color:#1f2937; margin:0; }
+    h1 { font-size: 16px; margin: 0 0 12px 0; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
+    .tab { padding: 6px 12px; cursor: pointer; border-bottom: 2px solid transparent; font-weight: 500; color:#6b7280; }
+    .tab.active { color:#1d4ed8; border-bottom-color:#1d4ed8; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background:white; padding:12px 14px; border-radius:8px; border:1px solid #e5e7eb; margin-bottom:12px; }
+    .row { display:flex; justify-content: space-between; align-items:center; padding: 4px 0; }
+    .label { color:#6b7280; }
+    .value { font-weight:600; font-family: ui-monospace, monospace; }
+    .pill { display:inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight:600; }
+    .pill.green { background:#d1fae5; color:#065f46; }
+    .pill.red { background:#fee2e2; color:#991b1b; }
+    .pill.gray { background:#e5e7eb; color:#374151; }
+    .pill.yellow { background:#fef3c7; color:#92400e; }
+    label { display:block; font-size: 12px; color:#6b7280; margin-top:8px; }
+    input { width:100%; padding:6px 8px; border:1px solid #d1d5db; border-radius:6px; font-size: 13px; box-sizing:border-box; }
+    button { padding:6px 12px; border-radius:6px; border:0; font-weight:600; cursor:pointer; }
+    button.primary { background:#1d4ed8; color:white; }
+    button.primary:hover { background:#1e40af; }
+    button.ghost { background:transparent; color:#1d4ed8; }
+    .toast { margin-top:8px; padding:6px 10px; border-radius:6px; font-size: 12px; }
+    .toast.success { background:#d1fae5; color:#065f46; }
+    .toast.error { background:#fee2e2; color:#991b1b; }
+  </style>
+</head>
+<body>
+  <h1>Cashi Desktop Scraper</h1>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="status">Estado</div>
+    <div class="tab" data-tab="config">Configuración</div>
+  </div>
+
+  <div id="panel-status" class="panel active">
+    <div class="card">
+      <div class="row"><span class="label">Conexión backend</span><span id="s-conn" class="pill gray">…</span></div>
+      <div class="row"><span class="label">Estado</span><span id="s-paused" class="pill gray">…</span></div>
+      <div class="row"><span class="label">Worker ID</span><span id="s-workerId" class="value">…</span></div>
+    </div>
+    <div class="card">
+      <div class="row"><span class="label">Jobs completados hoy</span><span id="s-completed" class="value">0</span></div>
+      <div class="row"><span class="label">Jobs fallidos hoy</span><span id="s-failed" class="value">0</span></div>
+      <div class="row"><span class="label">Último job</span><span id="s-lastJob" class="value">—</span></div>
+      <div class="row"><span class="label">Último error</span><span id="s-lastError" class="value">—</span></div>
+    </div>
+  </div>
+
+  <div id="panel-config" class="panel">
+    <div class="card">
+      <label>Backend URL</label>
+      <input id="c-backendUrl" placeholder="https://api.contactototal.com.pe">
+
+      <label>Worker token (X-Worker-Token)</label>
+      <input id="c-workerToken" type="password" placeholder="shared secret con el backend">
+
+      <label>2Captcha API key</label>
+      <input id="c-twoCaptcha" type="password" placeholder="api key de 2captcha.com">
+
+      <label>Intervalo de polling (ms)</label>
+      <input id="c-pollInterval" type="number" min="5000" step="1000">
+
+      <label>Jobs por ciclo</label>
+      <input id="c-jobsPerClaim" type="number" min="1" max="10">
+
+      <div style="margin-top:14px; display:flex; gap:8px;">
+        <button class="primary" id="btn-save">Guardar</button>
+        <button class="ghost" id="btn-ping">Probar conexión</button>
+      </div>
+      <div id="toast" class="toast" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "name": "cashi-desktop-scraper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop scraper de Cashi: corre desde laptops en oficina (IP residencial PE) para validar titularidad Osiptel y presencia WhatsApp",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && copyfiles -u 1 \"src/renderer/**/*.html\" \"src/renderer/**/*.css\" dist/",
+    "start": "npm run build && electron dist/main/index.js",
+    "dev": "tsx watch src/main/index.ts",
+    "typecheck": "tsc --noEmit",
+    "pack": "npm run build && electron-builder --win --x64",
+    "pack:dir": "npm run build && electron-builder --win --x64 --dir"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "electron-store": "^10.0.0",
+    "axios": "^1.7.7",
+    "pino": "^9.5.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8",
+    "copyfiles": "^2.4.1",
+    "@types/node": "^22.9.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  },
+  "build": {
+    "appId": "pe.contactototal.cashi-desktop-scraper",
+    "productName": "Cashi Desktop Scraper",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Cashi Scraper",
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    },
+    "publish": null
+  }
+}
