@@ -1,6 +1,30 @@
-# cashi-desktop-scraper
+# cashi-desktop-scraper ⚠️ DEPRECADO (2026-05-14)
 
-App Electron que corre en las laptops de supervisores de Cashi (Windows, IP residencial peruana). Procesa jobs de validación Osiptel que el backend Java en AWS no puede hacer directo porque el WAF del portal bloquea rangos de cloud providers.
+> **Estado: ARCHIVADO. No se construyen nuevos builds.**
+>
+> Esta app se mantiene en el repo solo como referencia histórica del enfoque
+> distribuido (worker en laptops Windows con IP residencial peruana).
+>
+> **Reemplazado por**: `cashi-osiptel-worker` (Node.js + Playwright + 2Captcha)
+> corriendo en la VM de QAS detrás de una VPN con salida peruana.
+> Ver `cashi-osiptel-worker/docs/VPN-SETUP.md` para el setup actual.
+>
+> **Razón del pivot**: el modelo NO-ortogonal V17+ simplificó toda la cadena
+> Osiptel a una columna chica en `metodos_contacto.estado_osiptel` actualizada
+> sincrónicamente por un cliente HTTP en `web-service-cashi`. Ya no hay cola,
+> dispatcher ni jobs a reclamar — desaparece el rol que justificaba el Electron.
+> Hoja2 de `nuevoEnfoqueNoOrtogonico.xlsx` documenta el modelo destino.
+>
+> Si en el futuro la VPN PE resulta inviable y hay que volver al modelo
+> distribuido, este código sigue siendo la base — pero requeriría reactivar
+> los endpoints `/api/v1/osiptel/jobs/claim` y `/internal/callback` que la V17
+> eliminó del backend Java.
+
+---
+
+## (Histórico) App Electron — descripción original
+
+App Electron que corría en las laptops de supervisores de Cashi (Windows, IP residencial peruana). Procesaba jobs de validación Osiptel que el backend Java en AWS no podía hacer directo porque el WAF del portal bloquea rangos de cloud providers.
 
 ## Por qué Electron y no un container
 
